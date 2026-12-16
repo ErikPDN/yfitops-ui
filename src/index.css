@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #121212;
+  --color-foreground: #ffffff;
+  --color-accent: #1ed760;
+
+  --color-surface: #1f1f1f; /* cards, hover, player */
+  --color-muted: #b3b3b3; /* texto-secundario: artista, duração */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
