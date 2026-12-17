@@ -25,3 +25,16 @@ body {
 .scrollbar-hidden::-webkit-scrollbar {
   display: none;
 }
+
+@theme {
+  --animate-equalizer: equalizer 1s ease-in-out infinite alternate;
+
+  @keyframes equalizer {
+    from {
+      transform: scaleY(0.2);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}

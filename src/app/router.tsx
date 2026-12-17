@@ -9,7 +9,7 @@ export default function Router() {
       <Routes>
         {/* Public Routes */}
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<SignUpPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}></Route>
