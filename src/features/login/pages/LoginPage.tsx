@@ -1,3 +1,14 @@
+import { AuthSidebar } from "../../../components/AuthSidebar";
+import { LoginForm } from "../components/LoginForm";
+
 export default function LoginPage() {
-  return <div>LoginPage</div>;
+  return (
+    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[2fr_3fr]">
+      <AuthSidebar />
+      <main className="space-y-6 flex flex-col min-w-0 items-center justify-center p-4 sm:p-6 lg:p-8 xl:p-12">
+        <h1 className="text-3xl font-extrabold">Sign In</h1>
+        <LoginForm />
+      </main>
+    </div>
+  );
 }
