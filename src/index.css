@@ -3,7 +3,7 @@
 @theme {
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: #121212;
+  --color-background: #000000;
   --color-foreground: #ffffff;
   --color-accent: #1ed760;
 
@@ -15,6 +15,15 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-background);
   color: var(--color-foreground);
+}
+
+.accent-gradient {
+  background-color: #121212;
+  background-image: radial-gradient(
+    ellipse 120% 70% at 50% 0%,
+    color-mix(in srgb, var(--color-accent) 28%, var(--color-surface)),
+    transparent 100%
+  );
 }
 
 input:autofill,

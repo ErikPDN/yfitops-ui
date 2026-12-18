@@ -5,8 +5,7 @@ export default function ProtectedRoute() {
   const { isHydrating, isAuthenticated } = useAuth();
   const location = useLocation();
 
-  // TODO: ajustar
-  if (!isHydrating) {
+  if (isHydrating) {
     return (
       <div className="flex h-screen items-center justify-center">
         <div

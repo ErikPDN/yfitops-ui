@@ -2,6 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import LoginPage from "../features/login/pages/LoginPage";
 import SignUpPage from "../features/signup/pages/SignUpPage";
 import ProtectedRoute from "./ProtectedRoute";
+import MainLayout from "./layout/Main";
+import Home from "../features/home/page/HomePage";
 
 export default function Router() {
   return (
@@ -12,7 +14,12 @@ export default function Router() {
         <Route path="/signup" element={<SignUpPage />} />
 
         {/* Protected Routes */}
-        <Route element={<ProtectedRoute />}></Route>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/home" element={<Home />} />
+          </Route>
+        </Route>
       </Routes>
     </BrowserRouter>
   );

@@ -18,7 +18,7 @@ export default function Providers({ children }: ProvidersProps) {
           position="top-right"
           toastOptions={{
             classNames: {
-              toast: "bg-background!",
+              toast: "bg-surface!",
               title: "text-sm! font-medium!",
               error: "border-2! border-red-500/30! [&>div>svg]:text-red-400!",
               success:
