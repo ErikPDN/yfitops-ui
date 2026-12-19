@@ -1,4 +1,3 @@
-import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { SearchCombobox } from '../../features/search/components/SearchCombobox'
 import { UserMenu } from '../../components/UserMenu'
 import { useAuthStore } from '../../lib/store/auth-store'
