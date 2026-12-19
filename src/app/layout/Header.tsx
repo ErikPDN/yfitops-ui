@@ -28,17 +28,7 @@ export default function HeaderLayout() {
 
       <SearchCombobox />
 
-      <button
-        type="button"
-        className="bg-surface relative flex h-10 w-37.5 cursor-pointer items-center justify-between rounded-full px-1 text-sm font-semibold text-white"
-      >
-        <div className="flex items-center gap-2">
-          <Avatar username={user?.username} avatarUrl={user?.avatarUrl} size="sm" />
-          <span className="min-w-0 flex-1 truncate text-left">{user?.username || 'Unknown'}</span>
-        </div>
-
-        <ChevronDown size={14} className="mr-2 shrink-0 text-white" />
-      </button>
+      <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
     </header>
   )
 }
