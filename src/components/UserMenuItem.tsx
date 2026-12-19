@@ -2,9 +2,10 @@ interface UserMenuItemProps {
   isOpen: boolean
   onClose: () => void
   onSignOut: () => void
+  isLoggingOut?: boolean
 }
 
-export const UserMenuItem = ({ isOpen, onClose, onSignOut }: UserMenuItemProps) => {
+export const UserMenuItem = ({ isOpen, onClose, onSignOut, isLoggingOut }: UserMenuItemProps) => {
   if (!isOpen) return null
 
   return (
@@ -41,6 +42,7 @@ export const UserMenuItem = ({ isOpen, onClose, onSignOut }: UserMenuItemProps) 
         <button
           type="button"
           role="menuitem"
+          disabled={isLoggingOut}
           onClick={onSignOut}
           className="w-full cursor-pointer rounded-sm px-3 py-2.5 text-left text-xs font-medium text-white transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
         >
