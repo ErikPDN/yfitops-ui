@@ -1,9 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import LoginPage from "../features/login/pages/LoginPage";
-import SignUpPage from "../features/signup/pages/SignUpPage";
-import ProtectedRoute from "./ProtectedRoute";
-import MainLayout from "./layout/Main";
-import Home from "../features/home/page/HomePage";
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import LoginPage from '../features/login/pages/LoginPage'
+import SignUpPage from '../features/signup/pages/SignUpPage'
+import ProtectedRoute from './ProtectedRoute'
+import MainLayout from './layout/Main'
+import Home from '../features/home/page/HomePage'
+import NotFound from '../features/notfound/pages/NotFoundPage'
 
 export default function Router() {
   return (
@@ -12,6 +13,7 @@ export default function Router() {
         {/* Public Routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignUpPage />} />
+        <Route path="*" element={<NotFound />} />
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
@@ -22,5 +24,5 @@ export default function Router() {
         </Route>
       </Routes>
     </BrowserRouter>
-  );
+  )
 }

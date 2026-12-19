@@ -2,8 +2,7 @@ import { ChevronDown } from 'lucide-react'
 import { Avatar } from './Avatar'
 import { UserMenuItem } from './UserMenuItem'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useAuthStore } from '../lib/store/auth-store'
+import { useLogoutMutation } from '../features/login/hooks/useLogoutMutation'
 
 interface UserMenuProps {
   username?: string
@@ -12,13 +11,7 @@ interface UserMenuProps {
 
 export const UserMenu = ({ username, avatarUrl }: UserMenuProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const navigate = useNavigate()
-  const clearSession = useAuthStore((state) => state.clearSession)
-
-  const handleSignOut = () => {
-    clearSession()
-    navigate('/login', { replace: true })
-  }
+  const { mutate: signOut, isPending } = useLogoutMutation()
 
   return (
     <div className="relative z-50">
@@ -41,7 +34,8 @@ export const UserMenu = ({ username, avatarUrl }: UserMenuProps) => {
       <UserMenuItem
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onSignOut={handleSignOut}
+        onSignOut={signOut}
+        isLoggingOut={isPending}
       />
     </div>
   )
