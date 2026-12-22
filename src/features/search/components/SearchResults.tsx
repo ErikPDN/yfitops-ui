@@ -31,7 +31,14 @@ export const SearchResults = ({ term, isTyping, onSelect }: SearchResultsProps) 
         </li>
       ))}
 
-      <div></div>
+      <li className="flex justify-center">
+        <button
+          type="button"
+          className="text-muted mt-1.5 flex min-w-40 cursor-pointer items-center justify-center rounded-full border border-white/10 px-2 py-1.5 transition-all duration-200 hover:scale-105 hover:border-white hover:text-white"
+        >
+          <span className="text-sm font-medium text-white">View all results</span>
+        </button>
+      </li>
     </ul>
   )
 }
