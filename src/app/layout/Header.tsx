@@ -1,23 +1,23 @@
-import { ChevronDown, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { Avatar } from "../../components/Avatar";
-import { SearchCombobox } from "../../components/SearchCombobox";
-import { useAuthStore } from "../../lib/store/auth-store";
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
+import { SearchCombobox } from '../../features/search/components/SearchCombobox'
+import { UserMenu } from '../../components/UserMenu'
+import { useAuthStore } from '../../lib/store/auth-store'
 
 export default function HeaderLayout() {
   const user = useAuthStore((state) => state.user)
 
   return (
-    <header className="flex items-center justify-between mx-8 mt-4.5">
+    <header className="mx-8 mt-4.5 flex items-center justify-between">
       <div className="flex items-center gap-2">
         <button
           type="button"
-          className="rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50 cursor-pointer"
+          className="bg-background/80 hover:bg-background/50 cursor-pointer rounded-full p-2 text-zinc-950 transition-colors"
         >
           <ChevronLeftIcon size={20} className="text-foreground" />
         </button>
         <button
           type="button"
-          className="rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50 cursor-pointer"
+          className="bg-background/80 hover:bg-background/50 cursor-pointer rounded-full p-2 text-zinc-950 transition-colors"
         >
           <ChevronRightIcon size={20} className="text-foreground" />
         </button>
@@ -25,23 +25,7 @@ export default function HeaderLayout() {
 
       <SearchCombobox />
 
-      <button
-        type="button"
-        className="relative flex h-10 w-37.5 px-1 cursor-pointer justify-between items-center rounded-full bg-background text-sm font-semibold text-white"
-      >
-        <div className="flex items-center gap-2">
-          <Avatar
-            username={user?.username}
-            avatarUrl={user?.avatarUrl}
-            size="sm"
-          />
-          <span className="min-w-0 flex-1 truncate text-left">
-            {user?.username || "Unknown"}
-          </span>
-        </div>
-
-        <ChevronDown size={14} className="mr-2 shrink-0 text-white" />
-      </button>
+      <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
     </header>
   )
 }
