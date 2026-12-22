@@ -4,10 +4,7 @@ import { SearchCombobox } from "../../components/SearchCombobox";
 import { useAuthStore } from "../../lib/store/auth-store";
 
 export default function HeaderLayout() {
-  const [searchTerm, setSearchTerm] = useState('')
   const user = useAuthStore((state) => state.user)
-
-  const debouncedSearchTerm = useDebounce(searchTerm, 400)
 
   return (
     <header className="flex items-center justify-between mx-8 mt-4.5">
