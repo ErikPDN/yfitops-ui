@@ -12,8 +12,6 @@ export default function HeaderLayout() {
         <SearchCombobox />
       </div>
 
-      <SearchBar value={searchTerm} onChange={(term) => setSearchTerm(term)} />
-
       <div className="ml-auto flex items-center gap-3">
         <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
       </div>
