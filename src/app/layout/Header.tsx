@@ -11,16 +11,17 @@ export default function HeaderLayout() {
 
   return (
     <header className="mx-8 mt-4.5 flex items-center justify-between">
+    <header className="mx-8 mt-4.5 flex items-center justify-between">
       <div className="flex items-center gap-2">
         <button
           type="button"
-          className="bg-surface cursor-pointer rounded-full p-2 text-zinc-950 transition-colors hover:bg-zinc-800"
+          className="cursor-pointer rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50"
         >
           <ChevronLeftIcon size={20} className="text-foreground" />
         </button>
         <button
           type="button"
-          className="bg-surface cursor-pointer rounded-full p-2 text-zinc-950 transition-colors hover:bg-zinc-800"
+          className="cursor-pointer rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50"
         >
           <ChevronRightIcon size={20} className="text-foreground" />
         </button>
@@ -28,7 +29,23 @@ export default function HeaderLayout() {
 
       <SearchCombobox />
 
-      <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
+      <button
+        type="button"
+        className="relative flex h-10 w-37.5 cursor-pointer items-center justify-between rounded-full bg-background px-1 text-sm font-semibold text-white"
+      >
+        <div className="flex items-center gap-2">
+          <Avatar
+            username={user?.username}
+            avatarUrl={user?.avatarUrl}
+            size="sm"
+          />
+          <span className="min-w-0 flex-1 truncate text-left">
+            {user?.username || "Unknown"}
+          </span>
+        </div>
+
+        <ChevronDown size={14} className="mr-2 shrink-0 text-white" />
+      </button>
     </header>
   )
 }
