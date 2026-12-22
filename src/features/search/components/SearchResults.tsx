@@ -30,6 +30,8 @@ export const SearchResults = ({ term, isTyping, onSelect }: SearchResultsProps) 
           <SearchResultsItem item={item} onSelect={onSelect} />
         </li>
       ))}
+
+      <div></div>
     </ul>
   )
 }

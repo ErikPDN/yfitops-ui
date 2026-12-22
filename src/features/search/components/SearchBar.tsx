@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 
 interface SearchBarProps {
   onChange: (searchTerm: string) => void
@@ -17,7 +17,7 @@ export const SearchBar = ({
   onInput,
   onBlur,
 }: SearchBarProps) => {
-  // TODO: Implement a clear button that appears when the user is typing and clears the input when clicked.
+  const hasValue = value.length > 0
   const handleDeleteIconClick = () => {
     onChange('')
   }
@@ -33,10 +33,16 @@ export const SearchBar = ({
         placeholder="What do you want to listen to?"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="bg-surface text-muted w-80 rounded-full py-3 pr-4 pl-10 text-sm leading-none outline-none"
+        className="bg-surface text-muted w-80 rounded-full py-3 pr-10 pl-10 text-sm leading-none outline-none"
         onFocus={onFocus}
         onInput={onInput}
         onBlur={onBlur}
+      />
+
+      <X
+        size={16}
+        className={`text-muted absolute top-1/2 right-4 -translate-y-1/2 transition-all hover:scale-105 hover:cursor-pointer hover:text-white ${hasValue ? 'block' : 'hidden'}`}
+        onClick={handleDeleteIconClick}
       />
     </div>
   )

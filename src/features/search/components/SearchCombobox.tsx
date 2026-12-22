@@ -47,7 +47,7 @@ export const SearchCombobox = () => {
       />
 
       {open && (
-        <div className="bg-surface absolute top-full mt-1 w-full rounded-lg p-2 shadow-lg">
+        <div className="bg-surface absolute top-full mt-1 h-80 w-full scrollbar-thin overflow-y-auto rounded-lg p-2 shadow-lg">
           {term === '' ? (
             <RecentSearches onPick={setTerm} />
           ) : (
