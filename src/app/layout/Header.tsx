@@ -7,17 +7,17 @@ export default function HeaderLayout() {
   const user = useAuthStore((state) => state.user);
 
   return (
-    <header className="mx-8 mt-4.5 flex items-center justify-between">
+    <header className="flex items-center justify-between mx-8 mt-4.5">
       <div className="flex items-center gap-2">
         <button
           type="button"
-          className="cursor-pointer rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50"
+          className="rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50 cursor-pointer"
         >
           <ChevronLeftIcon size={20} className="text-foreground" />
         </button>
         <button
           type="button"
-          className="cursor-pointer rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50"
+          className="rounded-full bg-background/80 p-2 text-zinc-950 transition-colors hover:bg-background/50 cursor-pointer"
         >
           <ChevronRightIcon size={20} className="text-foreground" />
         </button>
@@ -27,7 +27,7 @@ export default function HeaderLayout() {
 
       <button
         type="button"
-        className="relative flex h-10 w-37.5 cursor-pointer items-center justify-between rounded-full bg-background px-1 text-sm font-semibold text-white"
+        className="relative flex h-10 w-37.5 px-1 cursor-pointer justify-between items-center rounded-full bg-background text-sm font-semibold text-white"
       >
         <div className="flex items-center gap-2">
           <Avatar
