@@ -7,25 +7,14 @@ export default function HeaderLayout() {
   const user = useAuthStore((state) => state.user)
 
   return (
-    <header className="mx-8 mt-4.5 flex items-center justify-between">
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          className="bg-background/80 hover:bg-background/50 cursor-pointer rounded-full p-2 text-zinc-950 transition-colors"
-        >
-          <ChevronLeftIcon size={20} className="text-foreground" />
-        </button>
-        <button
-          type="button"
-          className="bg-background/80 hover:bg-background/50 cursor-pointer rounded-full p-2 text-zinc-950 transition-colors"
-        >
-          <ChevronRightIcon size={20} className="text-foreground" />
-        </button>
+    <header className="mx-8 mt-4.5 flex items-center">
+      <div className="flex w-full items-center justify-center gap-3">
+        <SearchCombobox />
       </div>
 
-      <SearchCombobox />
-
-      <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
+      <div className="ml-auto flex items-center gap-3">
+        <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
+      </div>
     </header>
   )
 }

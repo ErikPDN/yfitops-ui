@@ -3,13 +3,16 @@ import { useDebounce } from '../../../hooks/useDebounce'
 import { SearchBar } from './SearchBar'
 import { RecentSearches } from './RecentSearches'
 import { SearchResults } from './SearchResults'
+import { useNavigate } from 'react-router-dom'
 
 export const SearchCombobox = () => {
   const [term, setTerm] = useState('')
   const [open, setOpen] = useState(false)
-  const [isTyping, setIsTyping] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const debounced = useDebounce(term, 400).trim()
+  const trimmed = term.trim()
+  const isTyping = trimmed !== debounced
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (!open) return
@@ -35,23 +38,38 @@ export const SearchCombobox = () => {
     }
   }, [open])
 
+  const submit = (raw: string) => {
+    const q = raw.trim()
+    if (!q) return
+    // saveRecentSearch(q) // TODO: Implement this function to save the recent search term
+    setOpen(false)
+    navigate(`/search?q=${encodeURIComponent(q)}`)
+  }
+
   return (
     <div ref={ref} className="relative">
       <SearchBar
+        isOpen={open}
         value={term}
         onChange={setTerm}
         onFocus={() => setOpen(true)}
-        isTyping={isTyping}
-        onInput={() => setIsTyping(true)}
-        onBlur={() => setIsTyping(false)}
+        onSubmit={() => submit(term)}
       />
 
       {open && (
-        <div className="bg-surface absolute top-full mt-1 h-80 w-full scrollbar-thin overflow-y-auto rounded-lg p-2 shadow-lg">
-          {term === '' ? (
-            <RecentSearches onPick={setTerm} />
+        <div
+          id="search-panel"
+          className="bg-surface absolute top-full mt-1 h-80 w-full scrollbar-thin overflow-y-auto rounded-lg p-2 shadow-lg"
+        >
+          {trimmed === '' ? (
+            <RecentSearches onPick={submit} />
           ) : (
-            <SearchResults term={debounced} onSelect={() => setOpen(false)} isTyping={false} />
+            <SearchResults
+              term={debounced}
+              onSelect={() => setOpen(false)}
+              isTyping={isTyping}
+              onSubmit={submit}
+            />
           )}
         </div>
       )}

@@ -5,6 +5,7 @@ import ProtectedRoute from './ProtectedRoute'
 import MainLayout from './layout/Main'
 import Home from '../features/home/page/HomePage'
 import NotFound from '../features/notfound/pages/NotFoundPage'
+import Search from '../features/search/pages/SearchPage'
 
 export default function Router() {
   return (
@@ -20,6 +21,7 @@ export default function Router() {
           <Route element={<MainLayout />}>
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<Home />} />
+            <Route path="/search" element={<Search /> } /> 
           </Route>
         </Route>
       </Routes>
