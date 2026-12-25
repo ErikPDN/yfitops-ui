@@ -4,6 +4,7 @@ import { SearchBar } from './SearchBar'
 import { RecentSearches } from './RecentSearches'
 import { SearchResults } from './SearchResults'
 import { useNavigate } from 'react-router-dom'
+import { useAddRecentSearchMutation } from '../hooks/useAddRecentSearchMutation'
 
 export const SearchCombobox = () => {
   const [term, setTerm] = useState('')
@@ -13,6 +14,8 @@ export const SearchCombobox = () => {
   const trimmed = term.trim()
   const isTyping = trimmed !== debounced
   const navigate = useNavigate()
+
+  const { mutate: addRecentSearch, isPending } = useAddRecentSearchMutation()
 
   useEffect(() => {
     if (!open) return
@@ -41,7 +44,7 @@ export const SearchCombobox = () => {
   const submit = (raw: string) => {
     const q = raw.trim()
     if (!q) return
-    // saveRecentSearch(q) // TODO: Implement this function to save the recent search term
+    addRecentSearch(q)
     setOpen(false)
     navigate(`/search?q=${encodeURIComponent(q)}`)
   }
