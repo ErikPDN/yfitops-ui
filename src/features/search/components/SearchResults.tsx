@@ -6,7 +6,7 @@ import { SearchResultsSkeleton } from './SearchResultsSkeleton'
 interface SearchResultsProps {
   term: string
   isTyping: boolean
-  onSelect: () => void
+  onSelect: (item: SearchResult) => void
   onSubmit: (term: string) => void
 }
 

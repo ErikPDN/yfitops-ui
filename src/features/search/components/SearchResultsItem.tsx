@@ -3,7 +3,7 @@ import type { SearchResult } from '../types/search-result.type'
 
 interface SearchResultsItemProps {
   item: SearchResult
-  onSelect: () => void
+  onSelect: (item: SearchResult) => void
 }
 
 export const SearchResultsItem = ({ item, onSelect }: SearchResultsItemProps) => {
@@ -13,7 +13,7 @@ export const SearchResultsItem = ({ item, onSelect }: SearchResultsItemProps) =>
   return (
     <button
       type="button"
-      onClick={onSelect}
+      onClick={() => onSelect(item)}
       className="group focus-visible:outline-accent flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-md p-2 text-left transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2"
     >
       <div

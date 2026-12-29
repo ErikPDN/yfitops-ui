@@ -5,7 +5,9 @@ import { RecentSearches } from './RecentSearches'
 import { SearchResults } from './SearchResults'
 import { useNavigate } from 'react-router-dom'
 import { useAddRecentSearchMutation } from '../hooks/useAddRecentSearchMutation'
+import type { SearchResult } from '../types/search-result.type'
 
+// TODO: Ajustar metodo onSelect para que funcione corretamente no SearchResultsItem, atualmente ele apenas fecha o combobox
 export const SearchCombobox = () => {
   const [term, setTerm] = useState('')
   const [open, setOpen] = useState(false)
@@ -41,12 +43,28 @@ export const SearchCombobox = () => {
     }
   }, [open])
 
-  const submit = (raw: string) => {
+  const onSubmit = (raw: string) => {
     const q = raw.trim()
     if (!q) return
     addRecentSearch(q)
     setOpen(false)
     navigate(`/search?q=${encodeURIComponent(q)}`)
+  }
+
+  const onSelect = (item: SearchResult) => {
+    addRecentSearch(trimmed)
+    setOpen(false)
+
+    switch (item.type) {
+      case 'track':
+        // TODO: quando o playback estiver implementado, tocar a música selecionada
+        break
+      case 'artist':
+        navigate(`/artist/${item.handle}`)
+        break
+      default:
+        break
+    }
   }
 
   return (
@@ -56,7 +74,7 @@ export const SearchCombobox = () => {
         value={term}
         onChange={setTerm}
         onFocus={() => setOpen(true)}
-        onSubmit={() => submit(term)}
+        onSubmit={() => onSubmit(term)}
       />
 
       {open && (
@@ -65,13 +83,13 @@ export const SearchCombobox = () => {
           className="bg-surface absolute top-full mt-1 h-80 w-full scrollbar-thin overflow-y-auto rounded-lg p-2 shadow-lg"
         >
           {trimmed === '' ? (
-            <RecentSearches onPick={submit} />
+            <RecentSearches onPick={onSubmit} />
           ) : (
             <SearchResults
               term={debounced}
-              onSelect={() => setOpen(false)}
               isTyping={isTyping}
-              onSubmit={submit}
+              onSubmit={onSubmit}
+              onSelect={onSelect}
             />
           )}
         </div>
