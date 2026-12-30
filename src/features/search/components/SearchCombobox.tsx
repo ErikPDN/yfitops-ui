@@ -7,7 +7,6 @@ import { useNavigate } from 'react-router-dom'
 import { useAddRecentSearchMutation } from '../hooks/useAddRecentSearchMutation'
 import type { SearchResult } from '../types/search-result.type'
 
-// TODO: Ajustar metodo onSelect para que funcione corretamente no SearchResultsItem, atualmente ele apenas fecha o combobox
 export const SearchCombobox = () => {
   const [term, setTerm] = useState('')
   const [open, setOpen] = useState(false)
