@@ -7,6 +7,7 @@ import Home from '../features/home/page/HomePage'
 import NotFound from '../features/notfound/pages/NotFoundPage'
 import Search from '../features/search/pages/SearchPage'
 
+
 export default function Router() {
   return (
     <BrowserRouter>
