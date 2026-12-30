@@ -1,37 +1,19 @@
-import { ChevronDown, ChevronLeftIcon, ChevronRightIcon, User } from 'lucide-react'
-import { Avatar } from '../../components/Avatar'
-import { useAuthStore } from '../../lib/store/auth-store'
-import { SearchBar } from '../../components/SearchBar'
-import { useState } from 'react'
-import { useDebounce } from '../../hooks/useDebounce'
+import { SearchCombobox } from '../../features/search/components/SearchCombobox'
 import { UserMenu } from '../../components/UserMenu'
+import { useAuthStore } from '../../lib/store/auth-store'
 
 export default function HeaderLayout() {
-  const [searchTerm, setSearchTerm] = useState('')
   const user = useAuthStore((state) => state.user)
 
-  const debouncedSearchTerm = useDebounce(searchTerm, 400)
-
   return (
-    <header className="mx-8 mt-4.5 flex items-center justify-between">
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          className="bg-surface cursor-pointer rounded-full p-2 text-zinc-950 transition-colors hover:bg-zinc-800"
-        >
-          <ChevronLeftIcon size={20} className="text-foreground" />
-        </button>
-        <button
-          type="button"
-          className="bg-surface cursor-pointer rounded-full p-2 text-zinc-950 transition-colors hover:bg-zinc-800"
-        >
-          <ChevronRightIcon size={20} className="text-foreground" />
-        </button>
+    <header className="mx-8 mt-4.5 flex items-center">
+      <div className="flex w-full items-center justify-center gap-3">
+        <SearchCombobox />
       </div>
 
-      <SearchBar value={searchTerm} onChange={(term) => setSearchTerm(term)} />
-
-      <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
+      <div className="ml-auto flex items-center gap-3">
+        <UserMenu username={user?.username} avatarUrl={user?.avatarUrl} />
+      </div>
     </header>
   )
 }
