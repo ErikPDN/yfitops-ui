@@ -1,3 +1,3 @@
 export const SearchTracksResults = () => {
-  return <></>
+  return <div>Tracks Results</div>
 }

@@ -1,3 +1,3 @@
 export const SearchAllResults = () => {
-  return <></>
+  return <div>All Results</div>
 }

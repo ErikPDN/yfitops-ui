@@ -1,3 +1,3 @@
 export const SearchArtistsResults = () => {
-  return <></>
+  return <div>Artists Results</div>
 }
