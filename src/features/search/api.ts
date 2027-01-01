@@ -2,9 +2,15 @@ import { httpClient } from '../../lib/api-client'
 import type { RecentSearchItem } from './types/recent-search-item'
 import type { SearchResults } from './types/search-results.interface'
 
-export const searchMusic = async (q: string, signal: AbortSignal) => {
-  const params = new URLSearchParams({ q, limit: '10' })
+export const searchMusic = async (q: string, signal: AbortSignal, limit?: number) => {
+  const params = new URLSearchParams({ q })
+
+  if (limit !== undefined) {
+    params.set('limit', String(limit))
+  }
+
   const response = await httpClient.get<SearchResults>(`/music/search?${params}`, { signal })
+
   return response.data
 }
 

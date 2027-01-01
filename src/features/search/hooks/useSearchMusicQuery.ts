@@ -4,10 +4,10 @@ import { toast } from 'sonner'
 import { searchMusic } from '../api'
 import { getErrorMessage } from '../../../utils/get-error-message'
 
-export const useSearchMusicQuery = (term: string) => {
+export const useSearchMusicQuery = (term: string, limit?: number) => {
   const query = useQuery({
     queryKey: ['music', 'search', term],
-    queryFn: ({ signal }) => searchMusic(term, signal),
+    queryFn: ({ signal }) => searchMusic(term, signal, limit),
     enabled: term.trim().length > 0,
     placeholderData: keepPreviousData,
     staleTime: 5 * 60_000, // 5 minutes
